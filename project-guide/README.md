@@ -1,6 +1,7 @@
 # Project guide
 
-Read [`Project_Guide.pdf`](Project_Guide.pdf). It was prepared with AI assistance.
+Read [`Project_Guide.pdf`](Project_Guide.pdf). `guide.html` is the same content as a web page: download the
+repo and open it in a browser (keep `haq_fig1.png` beside it). The guide was prepared with AI assistance.
 It still uses a made-up patient story; the current slides do not.
 
 ## Rebuild (Windows)
