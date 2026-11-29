@@ -63,10 +63,10 @@
   "row": "3",
   "N": 4096,
   "chain": [
-   46,
-   46
+   41,
+   41
   ],
-  "scale_bits": 26,
+  "scale_bits": 22,
   "layout": "per_feature",
   "sigmoid": "browser",
   "encryption": "public",
@@ -81,10 +81,10 @@
   "row": "3",
   "N": 4096,
   "chain": [
-   46,
-   46
+   41,
+   41
   ],
-  "scale_bits": 26,
+  "scale_bits": 22,
   "layout": "per_feature",
   "sigmoid": "browser",
   "encryption": "public",
@@ -99,10 +99,10 @@
   "row": "4",
   "N": 4096,
   "chain": [
-   46,
-   46
+   41,
+   41
   ],
-  "scale_bits": 26,
+  "scale_bits": 22,
   "layout": "per_feature",
   "sigmoid": "browser",
   "encryption": "public",
@@ -110,17 +110,17 @@
   "trim": true,
   "full_galois": false,
   "max_patients": 75,
-  "note": "smallest passing at N=4096, zstd"
+  "note": "chosen N=4096 setting, zstd"
  },
  {
   "id": "row5-pf",
   "row": "5",
   "N": 4096,
   "chain": [
-   46,
-   46
+   41,
+   41
   ],
-  "scale_bits": 26,
+  "scale_bits": 22,
   "layout": "per_feature",
   "sigmoid": "browser",
   "encryption": "seeded",

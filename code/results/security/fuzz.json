@@ -1,0 +1,34 @@
+{
+ "campaigns": [
+  {
+   "name": "parameters",
+   "rounds": 5000,
+   "seed": 101,
+   "outcomes": {
+    "rejected: INVALID_CIPHERTEXT": 4122,
+    "accepted": 813,
+    "rejected: UNSUPPORTED_PARAMETERS": 65
+   }
+  },
+  {
+   "name": "ciphertexts",
+   "rounds": 5000,
+   "seed": 102,
+   "outcomes": {
+    "rejected: INVALID_CIPHERTEXT": 3956,
+    "accepted": 1044
+   }
+  },
+  {
+   "name": "relinearization keys",
+   "rounds": 1000,
+   "seed": 103,
+   "outcomes": {
+    "rejected: INVALID_CIPHERTEXT": 769,
+    "accepted": 231
+   }
+  }
+ ],
+ "process_survived": true,
+ "unexpected_errors": 0
+}

@@ -22,13 +22,14 @@ PARAM_SETS = {
                      "coeff_mod_bit_sizes": [60, 40, 40, 60]},
     # ---- sets used by the web system, chosen by benchmarks/sweep.py (smallest passing per layout:
     # 100% decision match on both datasets and score error <= 0.01) ----
-    # Main method (browser sigmoid), one ciphertext per feature.
-    "web_logit": {"poly_modulus_degree": 4096, "coeff_mod_bit_sizes": [46, 46]},
+    # Main method (browser sigmoid), one ciphertext per feature. 82 total bits: within all four 128-bit
+    # tables of the HE security standard (decision #29; results/benchmarks/security_margin.json).
+    "web_logit": {"poly_modulus_degree": 4096, "coeff_mod_bit_sizes": [41, 41]},
     # Add-on mode (server cubic).
     "web_poly": {"poly_modulus_degree": 8192, "coeff_mod_bit_sizes": [31, 26, 26, 26, 31]},
 }
 DEFAULT_PARAM_SET = "n16384_depth4"      # pilot setting (used by the pilot scripts)
-WEB_SCALE_BITS = {"web_logit": 26, "web_poly": 26}
+WEB_SCALE_BITS = {"web_logit": 22, "web_poly": 26}
 WEB_SETS = tuple(WEB_SCALE_BITS)
 
 

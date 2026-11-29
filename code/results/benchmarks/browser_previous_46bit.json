@@ -1,0 +1,236 @@
+{
+ "note": "Rows measured on 27 Nov 2026 with the previous delivered setting 46+46, scale 2^26 (replaced by decision #29).",
+ "environment": {
+  "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+  "python": "3.13.15",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "note": "client and server on the same computer; no network delay"
+ },
+ "results": [
+  {
+   "id": "row3-none-pf",
+   "row": "3",
+   "N": 4096,
+   "chain": [
+    46,
+    46
+   ],
+   "scale_bits": 26,
+   "layout": "per_feature",
+   "sigmoid": "browser",
+   "encryption": "public",
+   "compr": "none",
+   "trim": true,
+   "full_galois": false,
+   "max_patients": 75,
+   "note": "N=4096, no compression",
+   "datasets": {
+    "cleveland": {
+     "patients": 75,
+     "decision_match": 1,
+     "accuracy": 0.8533333333333334,
+     "keygen_ms": 3.9000000059604645,
+     "upload_bytes": 853437,
+     "result_bytes": 55589,
+     "galois_key_bytes": 0,
+     "relin_key_bytes": 0,
+     "encrypt_ms": 57.88799999872843,
+     "encrypt_ms_median": 56,
+     "server_ms": 1.6665333333333334,
+     "server_ms_median": 1.26,
+     "server_total_ms": 59.33159999999999,
+     "decrypt_ms": 1.9200000011920928,
+     "decrypt_ms_median": 1.7000000178813934,
+     "local_roundtrip_ms": 178.36266666730245
+    },
+    "edinburgh": {
+     "patients": 75,
+     "decision_match": 1,
+     "accuracy": 0.9333333333333333,
+     "keygen_ms": 6.700000017881393,
+     "upload_bytes": 590841,
+     "result_bytes": 55601,
+     "galois_key_bytes": 0,
+     "relin_key_bytes": 0,
+     "encrypt_ms": 39.770666668017704,
+     "encrypt_ms_median": 39.19999998807907,
+     "server_ms": 1.078,
+     "server_ms_median": 0.9,
+     "server_total_ms": 30.919066666666666,
+     "decrypt_ms": 1.7453333326180775,
+     "decrypt_ms_median": 1.7000000178813934,
+     "local_roundtrip_ms": 125.30666666666667
+    }
+   }
+  },
+  {
+   "id": "row3-zlib-pf",
+   "row": "3",
+   "N": 4096,
+   "chain": [
+    46,
+    46
+   ],
+   "scale_bits": 26,
+   "layout": "per_feature",
+   "sigmoid": "browser",
+   "encryption": "public",
+   "compr": "zlib",
+   "trim": true,
+   "full_galois": false,
+   "max_patients": 75,
+   "note": "N=4096, zlib",
+   "datasets": {
+    "cleveland": {
+     "patients": 75,
+     "decision_match": 1,
+     "accuracy": 0.8533333333333334,
+     "keygen_ms": 3.4000000059604645,
+     "upload_bytes": 733376,
+     "result_bytes": 55540,
+     "galois_key_bytes": 0,
+     "relin_key_bytes": 0,
+     "encrypt_ms": 219.47866666475932,
+     "encrypt_ms_median": 234,
+     "server_ms": 1.3562666666666667,
+     "server_ms_median": 1.2,
+     "server_total_ms": 54.72880000000002,
+     "decrypt_ms": 1.7346666665871937,
+     "decrypt_ms_median": 1.5999999940395355,
+     "local_roundtrip_ms": 147.39866666754088
+    },
+    "edinburgh": {
+     "patients": 75,
+     "decision_match": 1,
+     "accuracy": 0.9333333333333333,
+     "keygen_ms": 2.9000000059604645,
+     "upload_bytes": 507652,
+     "result_bytes": 55586,
+     "galois_key_bytes": 0,
+     "relin_key_bytes": 0,
+     "encrypt_ms": 140.37333332975706,
+     "encrypt_ms_median": 162.7999999821186,
+     "server_ms": 0.8613333333333333,
+     "server_ms_median": 0.81,
+     "server_total_ms": 34.88773333333335,
+     "decrypt_ms": 1.3666666698455812,
+     "decrypt_ms_median": 1.4000000059604645,
+     "local_roundtrip_ms": 106.96933333396912
+    }
+   }
+  },
+  {
+   "id": "row4-pf",
+   "row": "4",
+   "N": 4096,
+   "chain": [
+    46,
+    46
+   ],
+   "scale_bits": 26,
+   "layout": "per_feature",
+   "sigmoid": "browser",
+   "encryption": "public",
+   "compr": "zstd",
+   "trim": true,
+   "full_galois": false,
+   "max_patients": 75,
+   "note": "smallest passing at N=4096, zstd",
+   "datasets": {
+    "cleveland": {
+     "patients": 75,
+     "decision_match": 1,
+     "accuracy": 0.8533333333333334,
+     "keygen_ms": 6.9000000059604645,
+     "upload_bytes": 722571,
+     "result_bytes": 55572,
+     "galois_key_bytes": 0,
+     "relin_key_bytes": 0,
+     "encrypt_ms": 42.33066666642825,
+     "encrypt_ms_median": 40.10000002384186,
+     "server_ms": 0.9149333333333336,
+     "server_ms_median": 0.77,
+     "server_total_ms": 35.102133333333335,
+     "decrypt_ms": 1.4800000007947285,
+     "decrypt_ms_median": 1.0999999940395355,
+     "local_roundtrip_ms": 99.85466666698456
+    },
+    "edinburgh": {
+     "patients": 75,
+     "decision_match": 1,
+     "accuracy": 0.9333333333333333,
+     "keygen_ms": 1.7000000178813934,
+     "upload_bytes": 500249,
+     "result_bytes": 55575,
+     "galois_key_bytes": 0,
+     "relin_key_bytes": 0,
+     "encrypt_ms": 24.31600000143051,
+     "encrypt_ms_median": 24,
+     "server_ms": 0.5616000000000002,
+     "server_ms_median": 0.53,
+     "server_total_ms": 23.337866666666674,
+     "decrypt_ms": 1.0466666666666666,
+     "decrypt_ms_median": 1,
+     "local_roundtrip_ms": 78.11199999849002
+    }
+   }
+  },
+  {
+   "id": "row5-pf",
+   "row": "5",
+   "N": 4096,
+   "chain": [
+    46,
+    46
+   ],
+   "scale_bits": 26,
+   "layout": "per_feature",
+   "sigmoid": "browser",
+   "encryption": "seeded",
+   "compr": "zstd",
+   "trim": true,
+   "full_galois": false,
+   "max_patients": 75,
+   "note": "row 4 + seeded encryption",
+   "datasets": {
+    "cleveland": {
+     "patients": 75,
+     "decision_match": 1,
+     "accuracy": 0.8533333333333334,
+     "keygen_ms": 3.9000000059604645,
+     "upload_bytes": 362940,
+     "result_bytes": 55561,
+     "galois_key_bytes": 0,
+     "relin_key_bytes": 0,
+     "encrypt_ms": 15.930666666428248,
+     "encrypt_ms_median": 14.199999988079071,
+     "server_ms": 0.7544000000000001,
+     "server_ms_median": 0.7,
+     "server_total_ms": 30.512000000000015,
+     "decrypt_ms": 1.2266666666666666,
+     "decrypt_ms_median": 1,
+     "local_roundtrip_ms": 88.41200000047684
+    },
+    "edinburgh": {
+     "patients": 75,
+     "decision_match": 1,
+     "accuracy": 0.9333333333333333,
+     "keygen_ms": 1.4000000059604645,
+     "upload_bytes": 251290,
+     "result_bytes": 55569,
+     "galois_key_bytes": 0,
+     "relin_key_bytes": 0,
+     "encrypt_ms": 9.64133333404859,
+     "encrypt_ms_median": 9.199999988079071,
+     "server_ms": 0.621866666666667,
+     "server_ms_median": 0.51,
+     "server_total_ms": 22.29013333333333,
+     "decrypt_ms": 1.0093333339691162,
+     "decrypt_ms_median": 1,
+     "local_roundtrip_ms": 76.8333333325386
+    }
+   }
+  }
+ ]
+}

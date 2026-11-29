@@ -57,11 +57,11 @@ gateway, FHE service, logs and disk are untrusted for patient data.
 | Model weights, polynomial | FHE service | No | Server asset; not returned by `/api/model` |
 | Scaler mean/scale | Server → client | Yes | Public; needed to scale before encrypting |
 
-## Cryptographic parameters (web system, updated 27 Nov from the benchmarks)
+## Cryptographic parameters (web system, updated 28 Nov)
 
 | Mode | N | Modulus chain (bits) | Scale | Why |
 |---|---|---|---|---|
-| **Main: browser sigmoid** | 4096 | 46 / 46 | 2^26 | Smallest passing per-feature setting: 100% decision match, score error ≤ 0.01, 128-bit security |
+| **Main: browser sigmoid** | 4096 | 41 / 41 | 2^22 | 100% decision match, score error ≤ 0.01 (largest 0.0026); 82 total bits, within all four 128-bit tables of the HE security standard (#29) |
 | Add-on: server cubic | 8192 | 31 / 26 / 26 / 26 / 31 | 2^26 | Smallest passing per-feature setting for the cubic |
 | Pilot (PR2 history) | 16384 | 60 / 40 / 40 / 40 / 40 / 60 | 2^40 | Used by the pilot scripts only |
 
@@ -72,9 +72,9 @@ Source: [`code/fhe-ml-service/fhe_heart/params.py`](../code/fhe-ml-service/fhe_h
 
 ## Ciphertext layout: one ciphertext per feature
 
-| (Cleveland, N=4096, seeded + zstd) | Per-feature (**delivered**) | Packed (comparison only) |
+| (Cleveland, N=4096, seeded + zstd; per-feature 41/41, packed 54/54) | Per-feature (**delivered**) | Packed (comparison only) |
 |---|---|---|
-| Upload per patient | 354 KB | 30 KB |
+| Upload per patient | 326 KB | 30 KB |
 | Rotation keys (sent once) | none | 241 KB (only steps 1, 2, 4, 8) |
 | Other slots of the result | nothing useful | partial sums that reveal model weights unless masked |
 
@@ -132,7 +132,7 @@ model's "Status in `code/`" column.
 
 ## Capstone 2 backlog (engineering items, not open decisions)
 
-- **Upload size**: done (27 Nov): seeded + zstd at the approved small settings (about 354 KB per Cleveland patient per-feature in browser-sigmoid mode, from 16.3 MB). Open: the team decision on packed (FINAL-PLAN section 11).
+- **Upload size**: done (27 Nov): seeded + zstd at the approved small settings (about 326 KB per Cleveland patient per-feature in browser-sigmoid mode, from 16.3 MB). Open: the team decision on packed (FINAL-PLAN section 11).
   SEAL `zstd` compression (test on both libraries), N = 8192 with `output = "logit"` (smaller
   ciphertexts, no relin keys; sigmoid on the client), or packing several features per ciphertext
   with a few targeted Galois keys only.

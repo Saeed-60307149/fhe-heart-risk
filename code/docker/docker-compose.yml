@@ -1,0 +1,38 @@
+# Both services with limited rights (threat model T9). Train the models first (code/README.md), then:
+#   API_TOKENS=... FHE_SERVICE_TOKEN=... docker compose -f docker/docker-compose.yml up --build
+# Only the gateway is published, and only on this computer. For real use put an HTTPS proxy in
+# front of it, or set TLS_CERT and TLS_KEY.
+x-hardening: &hardening
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  pids_limit: 256
+
+services:
+  fhe:
+    <<: *hardening
+    build: { context: .., dockerfile: docker/Dockerfile.service }
+    environment:
+      FHE_SERVICE_TOKEN: ${FHE_SERVICE_TOKEN:?set FHE_SERVICE_TOKEN}
+    volumes:
+      - ../fhe-ml-service/model:/srv/model:ro
+    tmpfs: [/tmp]            # SEAL objects are loaded through short-lived files, kept in memory
+    mem_limit: 2g
+    networks: [internal]
+
+  gateway:
+    <<: *hardening
+    build: { context: .., dockerfile: docker/Dockerfile.gateway }
+    environment:
+      HOST: 0.0.0.0
+      FHE_URL: http://fhe:8001
+      FHE_SERVICE_TOKEN: ${FHE_SERVICE_TOKEN:?set FHE_SERVICE_TOKEN}
+      API_TOKENS: ${API_TOKENS:?set API_TOKENS}
+    ports: ["127.0.0.1:3000:3000"]
+    mem_limit: 512m
+    depends_on: [fhe]
+    networks: [internal, public]
+
+networks:
+  internal: { internal: true }   # the calculation service has no route outside
+  public: {}

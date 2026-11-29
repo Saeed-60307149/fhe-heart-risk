@@ -28,6 +28,8 @@ def main():
          "| Test | Script | What it does |", "|---|---|---|",
          "| Settings sweep | `benchmarks/sweep.py` | Python client + the real server module, every test patient (75 Cleveland, 314 Edinburgh), both layouts. **Pass** = 100% decision match **and** encrypted score within 0.01 of the plain score |",
          "| Browser benchmark | `benchmarks/browser/run_all.py` | node-seal 7.0.0 in a headless browser creates keys, encrypts and decrypts; the real server module computes. Up to 75 patients per dataset (full-key Haq run: 20). Sizes are raw bytes of what is sent (before base64) |",
+         "| Security-margin test | `benchmarks/security_margin.py` | Candidate main settings against the HE security standard's limits, 5 repeats |",
+         "| Repeated timings | `benchmarks/browser/repeat.py` | 5 rounds of 5 main settings; median and range |",
          "| Model comparison | `benchmarks/model_compare.py` | 10-fold stratified cross-validation repeated 10 times; all tuning inside the training folds |",
          "| Neural network cost | `benchmarks/mlp_cost.py` | Encrypted inference of the square-activation network on the fixed test split, Python client |",
          "", "Environment (browser benchmark): "
@@ -46,6 +48,19 @@ def main():
                      f"{kb(keys) if keys else 'none'} | {kb(d['result_bytes'])} | {d['encrypt_ms']:.0f} | {d['server_ms']:.0f} | "
                      f"{d['server_total_ms']:.0f} | {d['decrypt_ms']:.1f} | {d['decision_match']:.0%} | {d['accuracy']:.3f} | {d['patients']} |")
         L.append("")
+    margin = load("security_margin.json")
+    L += ["## Main setting and the security standard (decision #29)", "",
+          "N = 4096, two primes, one ciphertext per feature; all test patients, 5 repeats with new keys. Pass as in the sweep. "
+          "128-bit limits on total bits: Table 1: 109, Table 2: 88, Table 3: 101, Table 4: 82. **Delivered: 41/41, 2^22.** "
+          "Browser rows 3–5 (per-feature) were measured on 28 Nov with the delivered setting, the other rows on 27 Nov; "
+          "the replaced 46/46 rows are in `browser_previous_46bit.json`. Repeated timings: `timings/`.", "",
+          "| Chain | Total bits | Scale | Result | Cleveland match / worst error | Edinburgh match / worst error |",
+          "|---|---|---|---|---|---|"]
+    for r in margin["rows"]:
+        c, e = (r["datasets"][d] for d in ("cleveland", "edinburgh"))
+        L.append(f"| {'/'.join(map(str, r['chain']))} | {r['total_bits']} | 2^{r['scale_bits']} | {'pass' if r['pass'] else 'fail'} | "
+                 f"{c['lowest_decision_match']:.0%} / {c['worst_max_abs_error']:.1e} | {e['lowest_decision_match']:.0%} / {e['worst_max_abs_error']:.1e} |")
+    L += [""]
     L += ["## Track 1: settings sweep (all test patients, Python client)", "",
           "| Mode | N | Chain | Scale | Layout | Result | Cleveland match / max error | Edinburgh match / max error |",
           "|---|---|---|---|---|---|---|---|"]

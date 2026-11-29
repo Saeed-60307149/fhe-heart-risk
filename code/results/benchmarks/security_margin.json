@@ -1,0 +1,270 @@
+{
+ "criterion": {
+  "decision_match": 1.0,
+  "max_abs_error": 0.01
+ },
+ "table2_limit_bits_n4096_ternary": 88,
+ "rows": [
+  {
+   "N": 4096,
+   "chain": [
+    46,
+    46
+   ],
+   "scale_bits": 26,
+   "total_bits": 92,
+   "datasets": {
+    "cleveland": {
+     "patients_per_repeat": 75,
+     "repeats": 5,
+     "lowest_decision_match": 1.0,
+     "worst_max_abs_error": 0.00038689583746931433,
+     "upload_bytes_zstd_public_key": 722607
+    },
+    "edinburgh": {
+     "patients_per_repeat": 314,
+     "repeats": 5,
+     "lowest_decision_match": 1.0,
+     "worst_max_abs_error": 0.0007823574463774463,
+     "upload_bytes_zstd_public_key": 500279
+    }
+   },
+   "pass": true
+  },
+  {
+   "N": 4096,
+   "chain": [
+    44,
+    44
+   ],
+   "scale_bits": 22,
+   "total_bits": 88,
+   "datasets": {
+    "cleveland": {
+     "patients_per_repeat": 75,
+     "repeats": 5,
+     "lowest_decision_match": 1.0,
+     "worst_max_abs_error": 0.002178121822395518,
+     "upload_bytes_zstd_public_key": 709579
+    },
+    "edinburgh": {
+     "patients_per_repeat": 314,
+     "repeats": 5,
+     "lowest_decision_match": 1.0,
+     "worst_max_abs_error": 0.0021580694863114758,
+     "upload_bytes_zstd_public_key": 491308
+    }
+   },
+   "pass": true
+  },
+  {
+   "N": 4096,
+   "chain": [
+    44,
+    44
+   ],
+   "scale_bits": 23,
+   "total_bits": 88,
+   "datasets": {
+    "cleveland": {
+     "patients_per_repeat": 75,
+     "repeats": 5,
+     "lowest_decision_match": 1.0,
+     "worst_max_abs_error": 0.0007963736213475736,
+     "upload_bytes_zstd_public_key": 709622
+    },
+    "edinburgh": {
+     "patients_per_repeat": 314,
+     "repeats": 5,
+     "lowest_decision_match": 1.0,
+     "worst_max_abs_error": 0.001226700966593941,
+     "upload_bytes_zstd_public_key": 491287
+    }
+   },
+   "pass": true
+  },
+  {
+   "N": 4096,
+   "chain": [
+    44,
+    44
+   ],
+   "scale_bits": 24,
+   "total_bits": 88,
+   "datasets": {
+    "cleveland": {
+     "patients_per_repeat": 75,
+     "repeats": 5,
+     "lowest_decision_match": 1.0,
+     "worst_max_abs_error": 0.00043153846340648894,
+     "upload_bytes_zstd_public_key": 709644
+    },
+    "edinburgh": {
+     "patients_per_repeat": 314,
+     "repeats": 5,
+     "lowest_decision_match": 1.0,
+     "worst_max_abs_error": 0.0011528249552545944,
+     "upload_bytes_zstd_public_key": 491429
+    }
+   },
+   "pass": true
+  },
+  {
+   "N": 4096,
+   "chain": [
+    44,
+    44
+   ],
+   "scale_bits": 25,
+   "total_bits": 88,
+   "datasets": {
+    "cleveland": {
+     "patients_per_repeat": 75,
+     "repeats": 5,
+     "lowest_decision_match": 1.0,
+     "worst_max_abs_error": 0.0013028401373305076,
+     "upload_bytes_zstd_public_key": 709633
+    },
+    "edinburgh": {
+     "patients_per_repeat": 314,
+     "repeats": 5,
+     "lowest_decision_match": 1.0,
+     "worst_max_abs_error": 0.0009811945700306524,
+     "upload_bytes_zstd_public_key": 491308
+    }
+   },
+   "pass": true
+  },
+  {
+   "N": 4096,
+   "chain": [
+    44,
+    44
+   ],
+   "scale_bits": 26,
+   "total_bits": 88,
+   "datasets": {
+    "cleveland": {
+     "patients_per_repeat": 75,
+     "repeats": 5,
+     "lowest_decision_match": 1.0,
+     "worst_max_abs_error": 0.0018078090082125353,
+     "upload_bytes_zstd_public_key": 709662
+    },
+    "edinburgh": {
+     "patients_per_repeat": 314,
+     "repeats": 5,
+     "lowest_decision_match": 1.0,
+     "worst_max_abs_error": 0.003469514133166318,
+     "upload_bytes_zstd_public_key": 491245
+    }
+   },
+   "pass": true
+  },
+  {
+   "N": 4096,
+   "chain": [
+    43,
+    43
+   ],
+   "scale_bits": 24,
+   "total_bits": 86,
+   "datasets": {
+    "cleveland": {
+     "patients_per_repeat": 75,
+     "repeats": 5,
+     "lowest_decision_match": 1.0,
+     "worst_max_abs_error": 0.0013991637026142811,
+     "upload_bytes_zstd_public_key": 697518
+    },
+    "edinburgh": {
+     "patients_per_repeat": 314,
+     "repeats": 5,
+     "lowest_decision_match": 1.0,
+     "worst_max_abs_error": 0.0010013517392462035,
+     "upload_bytes_zstd_public_key": 482946
+    }
+   },
+   "pass": true
+  },
+  {
+   "N": 4096,
+   "chain": [
+    42,
+    42
+   ],
+   "scale_bits": 23,
+   "total_bits": 84,
+   "datasets": {
+    "cleveland": {
+     "patients_per_repeat": 75,
+     "repeats": 5,
+     "lowest_decision_match": 1.0,
+     "worst_max_abs_error": 0.0014823516138500192,
+     "upload_bytes_zstd_public_key": 682082
+    },
+    "edinburgh": {
+     "patients_per_repeat": 314,
+     "repeats": 5,
+     "lowest_decision_match": 1.0,
+     "worst_max_abs_error": 0.0012842804900312643,
+     "upload_bytes_zstd_public_key": 472099
+    }
+   },
+   "pass": true
+  },
+  {
+   "N": 4096,
+   "chain": [
+    41,
+    41
+   ],
+   "scale_bits": 22,
+   "total_bits": 82,
+   "datasets": {
+    "cleveland": {
+     "patients_per_repeat": 75,
+     "repeats": 5,
+     "lowest_decision_match": 1.0,
+     "worst_max_abs_error": 0.0018090791350964253,
+     "upload_bytes_zstd_public_key": 663588
+    },
+    "edinburgh": {
+     "patients_per_repeat": 314,
+     "repeats": 5,
+     "lowest_decision_match": 1.0,
+     "worst_max_abs_error": 0.002647854784855852,
+     "upload_bytes_zstd_public_key": 459425
+    }
+   },
+   "pass": true
+  },
+  {
+   "N": 4096,
+   "chain": [
+    41,
+    41
+   ],
+   "scale_bits": 23,
+   "total_bits": 82,
+   "datasets": {
+    "cleveland": {
+     "patients_per_repeat": 75,
+     "repeats": 5,
+     "lowest_decision_match": 1.0,
+     "worst_max_abs_error": 0.0020458169625592326,
+     "upload_bytes_zstd_public_key": 663558
+    },
+    "edinburgh": {
+     "patients_per_repeat": 314,
+     "repeats": 5,
+     "lowest_decision_match": 1.0,
+     "worst_max_abs_error": 0.0036982609166099634,
+     "upload_bytes_zstd_public_key": 459403
+    }
+   },
+   "pass": true
+  }
+ ],
+ "table4_limit_bits_n4096_ternary": 82
+}

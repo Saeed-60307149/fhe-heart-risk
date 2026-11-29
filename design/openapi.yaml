@@ -93,7 +93,7 @@ components:
           properties:
             poly_modulus_degree: { type: integer, enum: [4096, 8192] }
             coeff_mod_bit_sizes: { type: array, items: { type: integer } }
-        scale_bits: { type: integer, const: 26 }
+        scale_bits: { type: integer, const: 22 }
         poly_params: { type: object, description: "approved set for output=probability_poly (same shape as params)" }
         poly_scale_bits: { type: integer, const: 26 }
         supports_probability_poly: { type: boolean }

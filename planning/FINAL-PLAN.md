@@ -69,7 +69,9 @@ All rows use the browser sigmoid unless stated.
 
 **Reading task, still open (Saif, Hassan):** read the SEAL documentation (serialisation, compression,
 seeded encryption) and the security standard; add both to `research/reading-list.md` and update this table.
-The measurements (section 11) are the proof; the sources only justified trying each row.
+AI-prepared notes (28 Nov) to check your reading against: [`research/security-and-seal-notes.md`](../research/security-and-seal-notes.md).
+**Security-table question settled (28 Nov, decision #29):** the main setting is now 82 total bits at N = 4096, within
+all four 128-bit tables of the standard (the earlier 92 bits was within Table 1, SEAL's check, but above Tables 2 and 4).
 
 Dropped for good: GPU (our libraries compute on the CPU) and a packed layout as a delivered option (measured for comparison only).
 
@@ -135,8 +137,9 @@ We do **not** say: more accurate because of encryption; faster than Haq in absol
 ## 9. What is left in the practicum (before Capstone 2)
 
 Finish the final report (Thu 26 Nov) and the defence. State this plan as the Capstone 2 plan with no result
-claimed. The SLR is reported as in progress: 4 unscreened and 6 inaccessible records, quality scoring and a
-full-text re-read of the abstract-only and seeded rows still open (`research/slr/synthesis.md`).
+claimed. The reports describe the SLR as in progress. **Update 28 Nov (AI-assisted):** all 35 records screened
+(16 included, 13 excluded, 6 reports not retrieved); 7 studies read in full and quality-scored, 9 not read in full
+(`research/slr/synthesis.md`).
 
 ## 10. What the SLR gave us
 
@@ -145,7 +148,10 @@ rarely reported; GuardML gives a public-key size), support for CKKS and the sigm
 (Kim 2018), and the required practicum deliverable. It did **not** give the cost or model evidence: that is Haq et al.,
 which the refined search missed. Details and limits: `research/slr/synthesis.md`.
 
-## 11. Results (27 Nov 2026) – the experiments in this plan have been run
+## 11. Results (27–28 Nov 2026) – the experiments in this plan have been run
+
+On 28 Nov the delivered setting changed from 46/46, 2^26 to **41/41, 2^22** (decision #29) and its browser rows 3–5 were
+measured again; the other rows are the 27 Nov run.
 
 Full tables and how each test runs: [`code/results/benchmarks/README.md`](../code/results/benchmarks/README.md).
 Sizes are exact; times are indicative (one laptop, client and server together, repeat runs differed up to about 2x).
@@ -155,7 +161,7 @@ Sizes are exact; times are indicative (one laptop, client and server together, r
 | Setting | Upload per patient | Keys (sent once) | Browser encrypt |
 |---|---|---|---|
 | Reference, first web client (N=16384, no compression), per-feature | 16.3 MB | none | 329 ms |
-| **Delivered: per-feature, N=4096, 46/46, 2^26, seeded + zstd** | **354 KB** | **none** | **16 ms** |
+| **Delivered: per-feature, N=4096, 41/41, 2^22, seeded + zstd** | **326 KB** | **none** | **12 ms** |
 | Haq-style setting, per-feature | 5.9 MB | none | 591 ms |
 | Haq-style setting, packed, full rotation keys | 466 KB | 44.4 MB | 24 ms |
 | Comparison only: packed, N=4096, 54/54, 2^30, seeded + zstd | 30 KB | 241 KB | 3 ms |
@@ -163,14 +169,14 @@ Sizes are exact; times are indicative (one laptop, client and server together, r
 | Row | Finding |
 |---|---|
 | 0–2, 4 | Shorter chains and lower N work down to N = 4096 with two primes. Going lower in precision breaks the packed layout first (sweep) |
-| 3 | Compression: per-feature at N=4096, none 833 KB, zlib 716 KB, zstd 706 KB (about 15% saved; zstd is much faster than zlib). The first web client had compression **off** |
-| 5 | Seeded encryption halves the upload (706 → 354 KB per-feature; 60 → 30 KB packed). It works from node-seal 7.0.0 to TenSEAL 0.3.16 |
+| 3 | Compression: per-feature at N=4096, none 833 KB, zlib 648 KB, zstd 648 KB (about 22% saved; same size, zstd much faster). The first web client had compression **off** |
+| 5 | Seeded encryption halves the upload (648 → 326 KB per-feature; 60 → 30 KB packed). It works from node-seal 7.0.0 to TenSEAL 0.3.16 |
 | 6 | Browser sigmoid generates **no** relinearisation keys; per-feature needs **no** rotation keys. Trimming has no effect at the two-prime setting (there is nothing to drop). Keys: made fresh when the page loads, never stored |
-| 7 | Server cubic works at N = 8192 (31/26/26/26/31). Per-feature cost vs the delivered browser sigmoid: upload 354 KB → 3.4 MB, plus 685 KB relinearisation keys |
-| H | The delivered setting is lighter than the Haq-style setting on our machine: per-feature upload about 17x smaller; also smaller than Haq-style packed (466 KB + 44.4 MB keys) |
+| 7 | Server cubic works at N = 8192 (31/26/26/26/31). Per-feature cost vs the delivered browser sigmoid: upload 326 KB → 3.4 MB, plus 685 KB relinearisation keys |
+| H | The delivered setting is lighter than the Haq-style setting on our machine: per-feature upload about 19x smaller; also smaller than Haq-style packed (466 KB + 44.4 MB keys) |
 
 **Finding to decide on:** with only the four rotation keys it needs, **packed** is lighter than per-feature even for one
-patient (30 KB + 241 KB keys against 354 KB), and about 12x lighter for each further patient. Per-feature stays the
+patient (30 KB + 241 KB keys against 326 KB), and about 11x lighter for each further patient. Per-feature stays the
 delivered layout (corrected report, #26). One reason to keep it: in the packed layout as built, the other slots of the
 returned ciphertext hold partial sums, from which a client could work out model weights; masking them would need an extra
 level. The model is trained on public data, so this is low sensitivity. **Changing the delivered layout is a team decision.**
@@ -184,7 +190,7 @@ level. The model is trained on public data, so this is low sensitivity. **Changi
 | M2 linear SVM | 0.8362 | 0.9186 | no |
 | M4 square-activation MLP | 0.8359 | 0.9130 | no |
 
-M4 also fails the cost limits: per-feature about 3.5 MB and 121 ms server calculation against 706 KB and about 1–2 ms
+M4 also fails the cost limits: per-feature about 3.5 MB and 121 ms server calculation against 648 KB and about 1 ms
 for logistic regression under the same (public-key) encryption. The MLP's tuning grid was widened once (stronger
 regularisation, fewer epochs) because the first grid over-fitted on Cleveland (0.753); all tuning stays inside the
 training folds.
@@ -196,6 +202,7 @@ training folds.
 | Track 1 rows 0–7 and H | **Done** |
 | Track 2: M1, M2, M4 | **Done** |
 | Web system: browser sigmoid, per-feature, tested settings, seeded + compressed, exact parameter check, result range check | **Done**, tested live in a headless browser |
-| Security assessment (tests 2, 4, 5, 6), CORS allow-list, SRI, per-user quotas, container, fuzz tests | **Not done** |
-| Timing on other computers, over a real network | **Not done** |
-| Literature review: 4 unscreened, 6 awaiting full text, quality scoring, second reader | **Not done** (needs people with library access) |
+| Security assessment (tests 2, 4, 5, 6), CORS allow-list, SRI, per-token quota, container files, fuzz tests | **Done 28 Nov** as a local self-assessment (`code/results/security/`); containers checked by CI only; Naif to review; no independent or deployed-system test |
+| Repeated timings (5 runs, 5 main settings, this laptop) | **Done 29 Nov:** all 25 runs, 100% decision match; delivered setting median 15 ms encrypt, 31 ms server total, 1.2 ms decrypt (Cleveland) against 360 / 73 / 5.2 ms for the reference. Network times are calculated only (`code/results/benchmarks/timings/`) |
+| Timing on other computers, over a real network | **Not done** (left for later by the team's choice; manual workflow `timings.yml` prepared) |
+| Literature review | **Closed with limitations 28 Nov, AI-assisted:** 35/35 screened; exclusions second-checked by the AI; 7/16 included studies read and scored; 6 reports not retrieved; 9 studies not read in full; snowballing not done |

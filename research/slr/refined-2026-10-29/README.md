@@ -13,7 +13,14 @@ folder is superseded and kept only as history.
 | `FHE_Extraction_Form_v1.0_2026-10-28.xlsx` | Blank form v1.0 (reference) | No |
 | [`exports/`](exports/) | Raw search exports (Scopus CSV; IEEE export still to add) | No |
 
-## Week 12 to-do (in order)
+## State on 28 Nov 2026
+
+Open steps were completed with **AI assistance** (not a team member; marked `AI-assisted` in the files): see
+[`../synthesis.md`](../synthesis.md) for numbers and limitations. The Excel sheets were **not** updated; the CSV is the
+source of truth. Still open for people: library access for the 6 reports not retrieved, full text of 9 included
+studies, a human second check, backward snowballing.
+
+## Week 12 to-do (as written then)
 
 - [ ] Screen the 4 unassigned records (decision #14): P002 Dziri 2025 → Naif, P011 Janagama 2026 → Saif, P023 ICIC 2019 → Abdullah, P029 Dakhare 2024 → Hassan
 - [x] Partial HE settled 11 Nov (decision #17): MediVault and Akter included as a partial-HE subgroup

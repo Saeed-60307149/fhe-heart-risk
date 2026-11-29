@@ -32,6 +32,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 MODEL_DIR = os.environ.get("MODEL_DIR", os.path.join(HERE, "model"))
 SERVICE_TOKEN = os.environ.get("FHE_SERVICE_TOKEN", "")
 MAX_FEATURES = 64
+MAX_BODY_BYTES = 50 * 1024 * 1024   # a little above the gateway's 48 MB limit
 
 # Metadata-only logging: never log bodies, ciphertexts or keys (threat model T6).
 log = logging.getLogger("fhe-ml-service")
@@ -58,6 +59,16 @@ app = FastAPI(title="fhe-heart FHE-ML service", version="2.0.0",
 def error(code: str, message: str) -> JSONResponse:
     return JSONResponse(status_code=STATUS.get(code, 500),
                         content={"error": {"code": code, "message": message}})
+
+
+@app.middleware("http")
+async def _limit_body(request: Request, call_next):
+    # Second line of defence behind the gateway: refuse large or unsized bodies before reading them.
+    if request.method == "POST":
+        length = request.headers.get("content-length", "")
+        if not length.isdigit() or int(length) > MAX_BODY_BYTES:
+            return error("PAYLOAD_TOO_LARGE", "request body too large or of unknown size")
+    return await call_next(request)
 
 
 @app.exception_handler(RequestValidationError)

@@ -1,0 +1,18 @@
+{
+ "clean_web_page_check_passed": true,
+ "clean_page_fields": 13,
+ "tampered": {
+  "js/app.js": {
+   "server_refused_to_start": true,
+   "browser_ran_the_app": false
+  },
+  "js/fhe.js": {
+   "server_refused_to_start": true,
+   "browser_ran_the_app": false
+  },
+  "js/fields.js": {
+   "server_refused_to_start": true,
+   "browser_ran_the_app": false
+  }
+ }
+}

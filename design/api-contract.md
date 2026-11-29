@@ -37,8 +37,8 @@ Every response carries `X-Request-Id`.
   "scaler_scale": [9.0, 0.47, "…"],
   "threshold": 0.5,
   "param_set": "web_logit",
-  "params": { "poly_modulus_degree": 4096, "coeff_mod_bit_sizes": [46, 46] },
-  "scale_bits": 26,
+  "params": { "poly_modulus_degree": 4096, "coeff_mod_bit_sizes": [41, 41] },
+  "scale_bits": 22,
   "poly_params": { "poly_modulus_degree": 8192, "coeff_mod_bit_sizes": [31, 26, 26, 26, 31] },
   "poly_scale_bits": 26,
   "supports_probability_poly": true
@@ -59,13 +59,13 @@ The model **weights are not returned** (they are a server asset, threat model A3
 | Field | Rules |
 |---|---|
 | `dataset` | required; must have a model on the server |
-| `parms` | required; base64; ≤ 4,096 chars; must be exactly one of the two approved sets: `params` (for `logit`) or `poly_params` (for `probability_poly`), at 128-bit security |
+| `parms` | required; base64; ≤ 4,096 chars; must be exactly one of the two approved sets, with the exact primes SEAL derives from them: `params` (for `logit`) or `poly_params` (for `probability_poly`), at 128-bit security |
 | `ciphertexts` | required; 1–64 base64 strings; count must equal `n_features`; each ≤ 2,000,000 bytes decoded; fresh size-2 ciphertexts at the first level (seeded and zstd-compressed accepted); order = `feature_names`; each holds one **scaled** value in slot 0 at the matching scale |
 | `relin_keys` | required when `output = "probability_poly"`; ≤ 12,000,000 bytes decoded |
 | `output` | `"logit"` (default; server returns encrypted z = w·x + b, client applies the sigmoid after decrypting) or `"probability_poly"` (server also applies the cubic sigmoid on ciphertext) |
 
 Unknown fields are dropped by the API and never forwarded.
-Measured size, Cleveland (raw bytes; base64 adds one third): `logit` about 354 KB; `probability_poly` about 1.7 MB of
+Measured size, Cleveland (raw bytes; base64 adds one third): `logit` about 326 KB; `probability_poly` about 1.7 MB of
 ciphertexts plus under 1 MB of relinearization keys (web page, seeded + zstd). Body limit: 48 MB.
 
 ### 2.3 `POST /api/predict` response → 200
@@ -100,13 +100,18 @@ Messages never echo the request body.
 | Code | HTTP | When |
 |---|---|---|
 | `BAD_REQUEST` | 400 | Not JSON; missing/invalid field; wrong ciphertext count; `probability_poly` without `relin_keys` |
-| `UNAUTHORIZED` | 401 | Missing or wrong bearer token |
+| `UNAUTHORIZED` | 401 | Missing or wrong bearer token, or a web origin that is not allowed (see below) |
 | `NOT_FOUND` | 404 | Unknown route or no model for `dataset` |
 | `PAYLOAD_TOO_LARGE` | 413 | Body > 48 MB, or one ciphertext / key above its limit |
 | `INVALID_CIPHERTEXT` | 422 | Not base64; SEAL rejects the parameters, ciphertext or keys; wrong level/size; transparent ciphertext; unsupported degree |
-| `RATE_LIMITED` | 429 | More than `RATE_LIMIT_PER_MIN` (default 20) requests per minute per client; `Retry-After` header set |
+| `RATE_LIMITED` | 429 | More than `RATE_LIMIT_PER_MIN` (default 20) predictions per minute from one network address (counted before the token is checked); more than 120 model requests per minute; more than `QUOTA_PER_DAY` (500) per token; or more than `MAX_IN_FLIGHT` (4) being processed at once. `Retry-After` header set |
 | `INTERNAL_ERROR` | 500 | Unexpected failure (details only in the server log, never in the response) |
 | `FHE_SERVICE_UNAVAILABLE` | 503 | FHE service not reachable or timed out (120 s) |
+
+**Web origins (28 Nov):** a request with an `Origin` header is accepted only from the gateway's own page or an origin in
+`ALLOWED_ORIGINS`; requests without the header (non-browser clients) still need the token. A request refused for rate or
+origin may have its connection closed before a large upload finishes.
+The internal service refuses bodies over 50 MB or without a `Content-Length` (`PAYLOAD_TOO_LARGE`).
 
 Internal-only codes from the FHE service are mapped: `UNSUPPORTED_PARAMETERS` → `INVALID_CIPHERTEXT`,
 `MODEL_NOT_FOUND` → `NOT_FOUND`, internal `UNAUTHORIZED` → `INTERNAL_ERROR`.

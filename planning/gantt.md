@@ -14,7 +14,7 @@ Capstone 2 Weeks 1–16). **Abdullah: export that chart to `gantt/` and replace 
 | 2.6 Title/abstract screening (old 1,044 set) | Stopped – replaced by the refined search (decision #9) |
 | 2.4b Refined searches + PRISMA rebuild (new) | ✅ 29 Oct – 7 Nov |
 | 2.6b Screening of the refined set (new) | 31/35 done 1–5 Nov; 4 records left (Week 12) |
-| 2.7a Full-text decisions | In progress: 6 awaiting access, 1 abstract-only include; borderline settled (#17) |
+| 2.7a Full-text decisions | Closed 28 Nov (AI-assisted): 6 reports not retrieved, 1 abstract-only include; borderline settled (#17) |
 | 2.7b Extraction + quality | Started: form seeded 11 Nov, verification Week 12 |
 | 2.7c Snowballing | Week 12 (3 reviews) |
 | 2.8a PRISMA diagram | Generated draft: `research/slr/refined-2026-10-29/prisma-flow.md` |

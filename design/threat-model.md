@@ -47,22 +47,22 @@ disk) is untrusted for patient data.
 
 Residual risk is the rating after the listed mitigation is in place.
 
-| ID | Threat | Adv. | Mitigation | Residual | Status in `code/` (15 Nov) |
+| ID | Threat | Adv. | Mitigation | Residual | Status in `code/` (28 Nov) |
 |---|---|---|---|---|---|
 | T1 | Server reads patient features | A1, A2 | Features exist only as CKKS ciphertext on the server. Test that the server context is public and holds no secret key | Low | **Tested:** `fhe-ml-service/tests/test_no_secret_on_server.py` |
 | T2 | Server reads the risk result | A1, A2 | Score is returned encrypted and decrypted only in the browser | Low | **By design:** no endpoint accepts decrypted values |
 | T3 | Secret key stolen from the browser (XSS, extension, key stored) | A5 | Key in memory only, never persisted or sent; strict CSP; no inline scripts | Medium | **Implemented:** CSP `script-src 'self' 'wasm-unsafe-eval'`, key in memory; `app.test.js` checks the CSP header |
-| T4 | Server ships malicious JavaScript that leaks plain data before encryption | A1, A2 | Subresource integrity, hashed and pinned bundles, CSP. Cannot be fully removed in a browser design; documented as the main residual risk | High | **Partly:** CSP and own-origin scripts only. SRI and hashed bundles not yet |
+| T4 | Server ships malicious JavaScript that leaks plain data before encryption | A1, A2 | Subresource integrity, hashed and pinned bundles, CSP. Cannot be fully removed in a browser design; documented as the main residual risk | High | **Partly:** CSP, own-origin scripts, SRI on scripts and style sheet, start-up hash check of every served file (`integrity.json`; real-browser tamper test). The `.wasm` file is covered only by the start-up check. **A server under an attacker's control can still change everything**, so this stays the main residual risk |
 | T5 | Traffic read or altered in transit | A3 | HTTPS only, HSTS, no mixed content | Low | **Implemented:** HTTPS when `TLS_CERT/TLS_KEY` set, HSTS header (`backend/src/app.js`, `server.js`) |
 | T6 | Wrong score returned (CKKS gives no integrity) | A1, A2 | Client sanity check that the score is in a valid range; verifiable computation is future work | Medium | **Partly:** the web page rejects a result outside the possible range (catches gross errors only) |
-| T7 | Weak or altered encryption parameters sent by the client | A4 | Server accepts only the fixed approved parameter set and rejects others | Low | **Tested:** the service accepts only the two exact approved sets (`test_unapproved_parameters_rejected`), plus SEAL 128-bit validation |
-| T8 | Denial of service: large uploads (limit 48 MB per request), floods, heavy compute | A4 | Request size caps, rate limiting, authentication, timeouts, queue limits | Medium | **Mostly:** 48 MB body limit, per-client rate limit (`RATE_LIMITED`), auth before body read, 120 s upstream timeout. Queue limits not yet; limiter is in-memory, single process |
-| T9 | Malformed ciphertext exploits or crashes the parser | A4 | Format and length checks, pinned library versions, container with limited rights, fuzz tests | Medium | **Partly:** format, size, level and transparent-ciphertext checks tested (`test_seal_roundtrip.py`: garbage, oversize). Container and fuzz tests not yet |
-| T10 | Model extraction through repeated queries | A4 | Per-user quotas and rate limits. Accepted: the model is trained on public data | Low | **Partly:** rate limit; weights hidden by `/api/model` (`test_model_info_hides_weights`). Per-user quotas not yet (static tokens) |
+| T7 | Weak or altered encryption parameters sent by the client | A4 | Server accepts only the fixed approved parameter set and rejects others | Low | **Tested:** only the exact prime values of the two approved sets are accepted (since 28 Nov; before, only the bit sizes were compared), plus SEAL 128-bit validation. See the note on the standard's tables in `research/security-and-seal-notes.md` |
+| T8 | Denial of service: large uploads (limit 48 MB per request), floods, heavy compute | A4 | Request size caps, rate limiting, authentication, timeouts, queue limits | Medium | **Tested:** 48 MB gateway limit and 50 MB service limit, per-address rate limit counted **before** the token is read, limit on requests processed at once, 120 s upstream timeout. **Fixed 28 Nov:** a new made-up token on each request used to reset the limit. Limits are in memory (one process); many addresses at once are not covered |
+| T9 | Malformed ciphertext exploits or crashes the parser | A4 | Format and length checks, pinned library versions, container with limited rights, fuzz tests | Medium | **Mostly:** format, size, level and transparent-ciphertext checks; fuzz tests (11,000 damaged inputs, no crash, no unexpected error); container files with limited rights, checked only by the CI job. Damaged ciphertext bytes can still be accepted and give a wrong number (see T6) |
+| T10 | Model extraction through repeated queries | A4 | Per-user quotas and rate limits. Accepted: the model is trained on public data | Low | **Partly:** per-address rate limit and daily quota per token; weights hidden by `/api/model`. Tokens are static and shared, not real user accounts |
 | T11 | Metadata leakage (sizes, timing, IP, frequency, account linkage) | A1, A2 | Fixed-size requests, no patient identifiers, minimal logging | Medium | **Partly:** metadata-only access logs (`app.test.js`). Request sizes are fixed per dataset by design |
 | T12 | Keys or ciphertexts exposed through logs or crash dumps | A1, A2 | Never log payloads; scrub error output; restrict repository and log access | Low | **Tested:** `app.test.js` "access log holds metadata only"; `test_api.py::test_validation_error_does_not_echo_input` |
-| T13 | Tampered dependency (node-seal, TenSEAL, npm or pip package) | A5 | Pinned versions, lockfiles, hash checks, no runtime CDN, dependency audit | Medium | **Partly:** pinned versions and lockfile (`npm ci`), node-seal served from own origin. Hash checks and audit not yet |
-| T14 | Unauthorised or spoofed API use | A4 | Authentication and authorisation, CORS allow-list | Low | **Partly:** bearer token on `/api/predict`, internal token between services (401 tests). CORS allow-list not yet |
+| T13 | Tampered dependency (node-seal, TenSEAL, npm or pip package) | A5 | Pinned versions, lockfiles, hash checks, no runtime CDN, dependency audit | Medium | **Mostly:** pinned versions and lockfile (`npm ci`), node-seal served from own origin and hash-checked, `npm audit` and `pip-audit` in CI (28 Nov: pytest upgraded for PYSEC-2026-1845; no other findings). Python packages other than TenSEAL are version ranges without hashes |
+| T14 | Unauthorised or spoofed API use | A4 | Authentication and authorisation, CORS allow-list | Low | **Tested:** bearer token on `/api/predict`, internal token between services, web-origin allow-list (`ALLOWED_ORIGINS`) |
 | T15 | Library version mismatch gives silent wrong results | None | Compatibility test and plain-vs-encrypted comparison on every version change | Low | **Implemented:** `pilots/compat/check_versions.py`; CI round trip; decision match 100% on the 11 Nov run |
 
 ## 5. Residual risks to state in the report
@@ -86,7 +86,10 @@ Residual risk is the rating after the listed mitigation is in place.
 | 6 | Authentication and CORS tests | T14 |
 | 7 | Plain-vs-encrypted decision match (target 90% or better, decisions #16, #26) on every library change | T15 |
 
-Tests 1 and 3 already exist as automated tests; 7 is the pilot run. Tests 2, 4, 5 and 6 are open.
+**Run on 28 Nov 2026** by an AI assistant on one laptop, everything on `127.0.0.1`
+(results: `code/results/security/`). All seven now have an automated test or a recorded run. This is a self-assessment
+of a prototype: **not** an independent review or penetration test, and not a test of a deployed system. Naif (owner)
+still has to review it.
 
 ## 7. What the pilot told us (11 Nov facts; current sizes are in `code/results/benchmarks/`)
 

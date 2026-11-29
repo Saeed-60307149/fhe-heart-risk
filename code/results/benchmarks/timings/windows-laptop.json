@@ -1,0 +1,433 @@
+{
+ "runs_requested": 5,
+ "failures": [],
+ "environment": {
+  "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+  "python": "3.13.15",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "note": "client and server on the same computer; no network delay"
+ },
+ "settings": {
+  "row0-pf": {
+   "cleveland": {
+    "encrypt_ms": {
+     "median": 359.55599999745687,
+     "min": 333.26933333237963,
+     "max": 426.9160000006358
+    },
+    "server_ms": {
+     "median": 15.139600000000003,
+     "min": 13.603199999999996,
+     "max": 17.42400000000001
+    },
+    "server_total_ms": {
+     "median": 73.19346666666665,
+     "min": 63.35640000000001,
+     "max": 82.4052
+    },
+    "decrypt_ms": {
+     "median": 5.189333329995473,
+     "min": 3.7093333355585734,
+     "max": 6.128000000317892
+    },
+    "runs": 5,
+    "upload_bytes": 17040829,
+    "key_bytes": 0,
+    "result_bytes": 262275,
+    "decision_match_all_runs": 1,
+    "calculated_network_ms": {
+     "fast office (100/100 Mbit/s, 10 ms)": {
+      "first_patient": 1855.6644266666665,
+      "each_further_patient": 1855.6644266666665
+     },
+     "ordinary broadband (20/50 Mbit/s, 30 ms)": {
+      "first_patient": 9174.394133333333,
+      "each_further_patient": 9174.394133333333
+     },
+     "slow link (5/10 Mbit/s, 80 ms)": {
+      "first_patient": 36713.52853333333,
+      "each_further_patient": 36713.52853333333
+     }
+    }
+   },
+   "edinburgh": {
+    "encrypt_ms": {
+     "median": 243.63200000047684,
+     "min": 194.98799999872844,
+     "max": 388.69466666301093
+    },
+    "server_ms": {
+     "median": 11.008133333333335,
+     "min": 8.6412,
+     "max": 17.9424
+    },
+    "server_total_ms": {
+     "median": 50.91973333333334,
+     "min": 38.736533333333334,
+     "max": 78.49853333333334
+    },
+    "decrypt_ms": {
+     "median": 5.041333335240682,
+     "min": 2.7973333303133647,
+     "max": 5.465333333015442
+    },
+    "runs": 5,
+    "upload_bytes": 11797497,
+    "key_bytes": 0,
+    "result_bytes": 262275,
+    "decision_match_all_runs": 1,
+    "calculated_network_ms": {
+     "fast office (100/100 Mbit/s, 10 ms)": {
+      "first_patient": 1296.3756799999999,
+      "each_further_patient": 1296.3756799999999
+     },
+     "ordinary broadband (20/50 Mbit/s, 30 ms)": {
+      "first_patient": 6377.950399999999,
+      "each_further_patient": 6377.950399999999
+     },
+     "slow link (5/10 Mbit/s, 80 ms)": {
+      "first_patient": 25527.753599999996,
+      "each_further_patient": 25527.753599999996
+     }
+    }
+   }
+  },
+  "row4-pf": {
+   "cleveland": {
+    "encrypt_ms": {
+     "median": 34.92666666666667,
+     "min": 27.633333330949146,
+     "max": 61.94666666110356
+    },
+    "server_ms": {
+     "median": 0.736,
+     "min": 0.5710666666666667,
+     "max": 1.343733333333334
+    },
+    "server_total_ms": {
+     "median": 29.23933333333335,
+     "min": 21.17293333333334,
+     "max": 51.04426666666666
+    },
+    "decrypt_ms": {
+     "median": 1.2133333357175191,
+     "min": 0.9239999977747599,
+     "max": 1.9013333320617676
+    },
+    "runs": 5,
+    "upload_bytes": 663652,
+    "key_bytes": 0,
+    "result_bytes": 51019,
+    "decision_match_all_runs": 1,
+    "calculated_network_ms": {
+     "fast office (100/100 Mbit/s, 10 ms)": {
+      "first_patient": 86.23157333333333,
+      "each_further_patient": 86.23157333333333
+     },
+     "ordinary broadband (20/50 Mbit/s, 30 ms)": {
+      "first_patient": 394.83178666666663,
+      "each_further_patient": 394.83178666666663
+     },
+     "slow link (5/10 Mbit/s, 80 ms)": {
+      "first_patient": 1550.2111999999997,
+      "each_further_patient": 1550.2111999999997
+     }
+    }
+   },
+   "edinburgh": {
+    "encrypt_ms": {
+     "median": 23.57733333826065,
+     "min": 18.51600000063578,
+     "max": 41.58933333555857
+    },
+    "server_ms": {
+     "median": 0.5188000000000001,
+     "min": 0.4061333333333334,
+     "max": 0.8849333333333336
+    },
+    "server_total_ms": {
+     "median": 21.956133333333337,
+     "min": 13.989999999999997,
+     "max": 30.432400000000005
+    },
+    "decrypt_ms": {
+     "median": 1.0453333298365275,
+     "min": 0.7653333314259847,
+     "max": 1.6626666688919067
+    },
+    "runs": 5,
+    "upload_bytes": 459482,
+    "key_bytes": 0,
+    "result_bytes": 51049,
+    "decision_match_all_runs": 1,
+    "calculated_network_ms": {
+     "fast office (100/100 Mbit/s, 10 ms)": {
+      "first_patient": 64.45664,
+      "each_further_patient": 64.45664
+     },
+     "ordinary broadband (20/50 Mbit/s, 30 ms)": {
+      "first_patient": 285.94752,
+      "each_further_patient": 285.94752
+     },
+     "slow link (5/10 Mbit/s, 80 ms)": {
+      "first_patient": 1114.6805333333332,
+      "each_further_patient": 1114.6805333333332
+     }
+    }
+   }
+  },
+  "row5-pf": {
+   "cleveland": {
+    "encrypt_ms": {
+     "median": 14.528000003496805,
+     "min": 11.431999999682109,
+     "max": 26.3253333346049
+    },
+    "server_ms": {
+     "median": 0.7245333333333333,
+     "min": 0.5812000000000002,
+     "max": 1.3509333333333329
+    },
+    "server_total_ms": {
+     "median": 30.791999999999987,
+     "min": 23.048666666666673,
+     "max": 50.884800000000006
+    },
+    "decrypt_ms": {
+     "median": 1.1613333344459533,
+     "min": 0.8973333358764648,
+     "max": 1.9653333322207134
+    },
+    "runs": 5,
+    "upload_bytes": 333360,
+    "key_bytes": 0,
+    "result_bytes": 51034,
+    "decision_match_all_runs": 1,
+    "calculated_network_ms": {
+     "fast office (100/100 Mbit/s, 10 ms)": {
+      "first_patient": 51.00202666666666,
+      "each_further_patient": 51.00202666666666
+     },
+     "ordinary broadband (20/50 Mbit/s, 30 ms)": {
+      "first_patient": 218.6792533333333,
+      "each_further_patient": 218.6792533333333
+     },
+     "slow link (5/10 Mbit/s, 80 ms)": {
+      "first_patient": 845.6042666666665,
+      "each_further_patient": 845.6042666666665
+     }
+    }
+   },
+   "edinburgh": {
+    "encrypt_ms": {
+     "median": 9.746666669050853,
+     "min": 7.644000000158946,
+     "max": 16.547999999523164
+    },
+    "server_ms": {
+     "median": 0.5113333333333334,
+     "min": 0.41159999999999997,
+     "max": 0.9445333333333333
+    },
+    "server_total_ms": {
+     "median": 25.145733333333336,
+     "min": 17.961466666666666,
+     "max": 34.005866666666655
+    },
+    "decrypt_ms": {
+     "median": 1.0493333347638447,
+     "min": 0.8040000041325887,
+     "max": 1.6373333326975505
+    },
+    "runs": 5,
+    "upload_bytes": 230700,
+    "key_bytes": 0,
+    "result_bytes": 51042,
+    "decision_match_all_runs": 1,
+    "calculated_network_ms": {
+     "fast office (100/100 Mbit/s, 10 ms)": {
+      "first_patient": 40.05248,
+      "each_further_patient": 40.05248
+     },
+     "ordinary broadband (20/50 Mbit/s, 30 ms)": {
+      "first_patient": 163.92896,
+      "each_further_patient": 163.92896
+     },
+     "slow link (5/10 Mbit/s, 80 ms)": {
+      "first_patient": 626.6048,
+      "each_further_patient": 626.6048
+     }
+    }
+   }
+  },
+  "row5-pk": {
+   "cleveland": {
+    "encrypt_ms": {
+     "median": 1.4106666692097982,
+     "min": 1.0813333328564962,
+     "max": 1.701333331267039
+    },
+    "server_ms": {
+     "median": 2.3757333333333333,
+     "min": 1.8973333333333338,
+     "max": 6.392133333333331
+    },
+    "server_total_ms": {
+     "median": 13.863866666666667,
+     "min": 8.726133333333332,
+     "max": 38.555600000000005
+    },
+    "decrypt_ms": {
+     "median": 1.3946666646003723,
+     "min": 1.100000003973643,
+     "max": 1.5560000006357828
+    },
+    "runs": 5,
+    "upload_bytes": 30977,
+    "key_bytes": 247186,
+    "result_bytes": 61736,
+    "decision_match_all_runs": 1,
+    "calculated_network_ms": {
+     "fast office (100/100 Mbit/s, 10 ms)": {
+      "first_patient": 46.25589333333333,
+      "each_further_patient": 19.889386666666667
+     },
+     "ordinary broadband (20/50 Mbit/s, 30 ms)": {
+      "first_patient": 191.52394666666666,
+      "each_further_patient": 59.69141333333333
+     },
+     "slow link (5/10 Mbit/s, 80 ms)": {
+      "first_patient": 739.2661333333333,
+      "each_further_patient": 211.93599999999998
+     }
+    }
+   },
+   "edinburgh": {
+    "encrypt_ms": {
+     "median": 1.2826666688919068,
+     "min": 1.0480000003178915,
+     "max": 1.3586666663487752
+    },
+    "server_ms": {
+     "median": 2.302399999999999,
+     "min": 1.864933333333333,
+     "max": 2.3702666666666667
+    },
+    "server_total_ms": {
+     "median": 11.405066666666666,
+     "min": 10.453866666666663,
+     "max": 13.399600000000003
+    },
+    "decrypt_ms": {
+     "median": 1.2039999985694885,
+     "min": 0.951999994913737,
+     "max": 1.214666666984558
+    },
+    "runs": 5,
+    "upload_bytes": 30987,
+    "key_bytes": 247139,
+    "result_bytes": 61729,
+    "decision_match_all_runs": 1,
+    "calculated_network_ms": {
+     "fast office (100/100 Mbit/s, 10 ms)": {
+      "first_patient": 46.2512,
+      "each_further_patient": 19.889706666666665
+     },
+     "ordinary broadband (20/50 Mbit/s, 30 ms)": {
+      "first_patient": 191.50272,
+      "each_further_patient": 59.695253333333326
+     },
+     "slow link (5/10 Mbit/s, 80 ms)": {
+      "first_patient": 739.1797333333333,
+      "each_further_patient": 211.94986666666668
+     }
+    }
+   }
+  },
+  "rowH-pf": {
+   "cleveland": {
+    "encrypt_ms": {
+     "median": 435.0893333323797,
+     "min": 263.11600000301996,
+     "max": 538.0640000025431
+    },
+    "server_ms": {
+     "median": 12.377866666666668,
+     "min": 7.720133333333333,
+     "max": 16.059599999999993
+    },
+    "server_total_ms": {
+     "median": 124.94266666666663,
+     "min": 83.01453333333333,
+     "max": 167.63306666666665
+    },
+    "decrypt_ms": {
+     "median": 16.274666663010915,
+     "min": 8.626666661898295,
+     "max": 19.642666668891906
+    },
+    "runs": 5,
+    "upload_bytes": 6201664,
+    "key_bytes": 0,
+    "result_bytes": 409834,
+    "decision_match_all_runs": 1,
+    "calculated_network_ms": {
+     "fast office (100/100 Mbit/s, 10 ms)": {
+      "first_patient": 715.2264533333333,
+      "each_further_patient": 715.2264533333333
+     },
+     "ordinary broadband (20/50 Mbit/s, 30 ms)": {
+      "first_patient": 3424.9853866666667,
+      "each_further_patient": 3424.9853866666667
+     },
+     "slow link (5/10 Mbit/s, 80 ms)": {
+      "first_patient": 13747.3728,
+      "each_further_patient": 13747.3728
+     }
+    }
+   },
+   "edinburgh": {
+    "encrypt_ms": {
+     "median": 227.39066666523615,
+     "min": 178.4359999982516,
+     "max": 409.69733333269755
+    },
+    "server_ms": {
+     "median": 7.614666666666666,
+     "min": 5.769999999999999,
+     "max": 13.248
+    },
+    "server_total_ms": {
+     "median": 78.7308,
+     "min": 61.97533333333334,
+     "max": 126.3236
+    },
+    "decrypt_ms": {
+     "median": 11.102666669686636,
+     "min": 8.44000000079473,
+     "max": 22.73466666698456
+    },
+    "runs": 5,
+    "upload_bytes": 4293111,
+    "key_bytes": 0,
+    "result_bytes": 409902,
+    "decision_match_all_runs": 1,
+    "calculated_network_ms": {
+     "fast office (100/100 Mbit/s, 10 ms)": {
+      "first_patient": 511.65472,
+      "each_further_patient": 511.65472
+     },
+     "ordinary broadband (20/50 Mbit/s, 30 ms)": {
+      "first_patient": 2407.1049599999997,
+      "each_further_patient": 2407.1049599999997
+     },
+     "slow link (5/10 Mbit/s, 80 ms)": {
+      "first_patient": 9675.8656,
+      "each_further_patient": 9675.8656
+     }
+    }
+   }
+  }
+ }
+}

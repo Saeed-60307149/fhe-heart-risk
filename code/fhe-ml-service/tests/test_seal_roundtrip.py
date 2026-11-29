@@ -106,3 +106,18 @@ def test_web_sized_settings_both_layouts(toy_model, patients, layout):
         res = server.infer(blobs, w, b, layout=layout, galois_bytes=galois)
         tolerance = 0.1 if layout == "packed" else 1e-2   # packed adds rotation noise
         assert abs(client.decrypt_scalar(res.ciphertext) - (x @ np.array(w) + b)) < tolerance
+
+
+def test_same_sized_but_different_primes_rejected():
+    """Approved means the exact primes, not just primes of the approved bit sizes."""
+    from tenseal import sealapi as seal
+    from fhe_heart.seal_server import _save
+    standard = [m.value() for m in seal.CoeffModulus.Create(4096, [41, 41])]
+    others = [m for m in seal.CoeffModulus.Create(4096, [41, 41, 41])
+              if m.value() not in standard]
+    parms = seal.EncryptionParameters(seal.SCHEME_TYPE.CKKS)
+    parms.set_poly_modulus_degree(4096)
+    parms.set_coeff_modulus([others[0], seal.CoeffModulus.Create(4096, [41, 41])[1]])
+    with pytest.raises(FheInputError) as e:
+        SealServer(_save(parms), approved_only=True)
+    assert e.value.code == "UNSUPPORTED_PARAMETERS"

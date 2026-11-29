@@ -41,6 +41,12 @@ and quote the commit hash of the run in the report.
 
 ### After the reports
 
+On 28 Nov the main encryption setting changed to N = 4096, 41/41, 2^22 (decision #29).
+
+On 28 Nov 2026 the literature review's open steps were completed with AI assistance: 35 records screened, **16**
+included (the reports say 14), 13 excluded, 6 reports not retrieved ([synthesis](../../research/slr/synthesis.md)).
+
+
 The benchmarks planned in the reports were run on 27 Nov 2026, **after** both report versions, so neither report
 contains these results: [`code/results/benchmarks/`](../../code/results/benchmarks/README.md).
 The corrected reference also still says, in F.4 and C.4, that the search missed Haq et al.; that is true of the refined

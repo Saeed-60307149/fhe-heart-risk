@@ -112,3 +112,11 @@ def test_unknown_dataset(api, web_clients, patients):
 def test_validation_error_does_not_echo_input(api):
     r = api.post("/infer", json={"dataset": "toy", "ciphertexts": "SECRETBLOB"}, headers=H)
     assert r.status_code == 400 and "SECRETBLOB" not in r.text
+
+
+def test_service_refuses_large_or_unsized_bodies(api):
+    r = api.post("/infer", content=b"x" * (51 * 1024 * 1024))
+    assert r.status_code == 413
+    assert r.json()["error"]["code"] == "PAYLOAD_TOO_LARGE"
+    chunked = api.post("/infer", content=iter([b"{}"]))
+    assert chunked.status_code == 413

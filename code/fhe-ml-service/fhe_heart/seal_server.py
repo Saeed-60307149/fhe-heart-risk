@@ -13,6 +13,7 @@ SECURITY RULES for this module (checked by tests/test_no_secret_on_server.py):
 """
 from __future__ import annotations
 
+import functools
 import math
 import os
 import tempfile
@@ -52,6 +53,14 @@ def _save(obj) -> bytes:
             return fh.read()
 
 
+@functools.lru_cache(maxsize=None)
+def approved_primes() -> frozenset:
+    """The exact (N, prime values) pairs the web service accepts. SEAL derives the primes from
+    the bit sizes, and node-seal and TenSEAL derive the same ones (threat model T7)."""
+    return frozenset((degree, tuple(m.value() for m in seal.CoeffModulus.Create(degree, list(bits))))
+                     for degree, bits in P.approved_parameters())
+
+
 @dataclass
 class InferenceResult:
     ciphertext: bytes
@@ -70,8 +79,8 @@ class SealServer:
             raise FheInputError("UNSUPPORTED_PARAMETERS", "scheme must be CKKS")
         degree = parms.poly_modulus_degree()
         if approved_only:
-            chain = tuple(m.bit_count() for m in parms.coeff_modulus())
-            if (degree, chain) not in P.approved_parameters():
+            primes = tuple(m.value() for m in parms.coeff_modulus())
+            if (degree, primes) not in approved_primes():
                 raise FheInputError("UNSUPPORTED_PARAMETERS",
                                     "encryption parameters are not one of the approved sets")
         if degree not in P.allowed_degrees():

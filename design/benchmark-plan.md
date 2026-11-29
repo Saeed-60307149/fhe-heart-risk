@@ -1,5 +1,7 @@
 # Benchmark plan
 
+> 29 Nov: delivered setting is now N=4096, 41/41, 2^22 (decision #29); repeated timings are in `code/results/benchmarks/timings/`.
+
 > **Aligned with the corrected Defense Report (reference, decision #26).** Pass mark 90%; per-feature is the delivered layout.
 
 Owner: **Hassan Zahid** (work plan Week 10, runbook step 28 plan) · draft 11 Nov 2026, built on the

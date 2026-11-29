@@ -1,0 +1,4 @@
+id,reference,Q1_aims,Q2_fhe_params,Q3_dataset,Q4_accuracy_and_performance,Q5_plaintext_baseline,total,reason,basis,checked_by
+P024,"Sheu et al. 2023 AutoPro-RHC",1,0.5,1,1,1,4.5,"Q2: scheme and library given, ring size and scale not reported. Q4: accuracy and times (no ciphertext or key sizes). Q5: plaintext and FHE tables compared","AI draft; V-partial (truncated text, summarised tables)",
+P034,"Frimpong et al. 2024 GuardML",1,0.5,1,1,1,4.5,"Q2: BFV with PASTA and library given, polynomial modulus degree not reported. Q4: accuracy, times and sizes. Q5: float and integer plaintext compared","AI draft; V-partial (arXiv version, summarised tables)",
+P005,"Nguyen et al. 2024 (IEEE DASC)",1,0.5,1,1,1,4.5,"Q2: ring size 16384 given, scale and plaintext modulus not. Results overlap with GuardML: count shared evidence once","AI draft; V-partial (arXiv version, summarised tables)",

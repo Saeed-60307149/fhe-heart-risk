@@ -1,0 +1,32 @@
+# Timings on a second computer: a GitHub-hosted Linux machine. Manual only: start it from the
+# Actions tab ("Timings on another computer" > Run workflow), then download the run's artifacts.
+# Not run yet.
+name: Timings on another computer
+
+on:
+  workflow_dispatch:
+
+jobs:
+  timings:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      BENCH_NO_SANDBOX: "1"   # throw-away machine; the browser only opens the local benchmark page
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: pip install -r code/requirements.txt
+      - run: npm ci
+        working-directory: code/backend
+      - run: python benchmarks/browser/repeat.py --runs 5 --label github-linux-runner
+        working-directory: code
+      - run: cat code/results/benchmarks/timings/github-linux-runner.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: timings-github-linux-runner
+          path: code/results/benchmarks/timings/github-linux-runner.*

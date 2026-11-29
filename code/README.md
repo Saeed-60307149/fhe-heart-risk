@@ -78,12 +78,39 @@ Live web-page check (services running): `node benchmarks/browser/webpage_check.m
 ## 3. Tests
 
 ```bash
-(cd code/fhe-ml-service && python -m pytest)        # 29 tests: round trip (both layouts), sigmoid, API contract, approved settings, no secret key on server
-(cd code/backend && npm test)                        # 17 tests: auth, validation, error codes, rate limit, logging
+(cd code/fhe-ml-service && python -m pytest)        # 34 tests: round trip (both layouts), sigmoid, API contract, exact approved settings, size limit, fuzz, no secret key on server
+(cd code/backend && npm test)                        # 30 tests: API contract, auth, origins, rate limit, quota, integrity, logging, fuzz (+1 end-to-end, below)
 # full chain (service running on 8001 with a model for the dataset):
 (cd code/backend && E2E_FHE_URL=http://127.0.0.1:8001 E2E_DATASET=cleveland FHE_SERVICE_TOKEN=dev-internal node --test test/e2e.test.js)
 ```
-CI (`.github/workflows/ci.yml`) runs all three on every pull request.
+CI (`.github/workflows/ci.yml`) runs all three on every pull request, plus `npm audit`, `pip-audit` and a container check.
+
+**After any change to `frontend/` or to node-seal:** `(cd code/backend && npm run integrity)`. The gateway refuses to
+start if a served file differs from `backend/integrity.json`.
+
+## 4. Security assessment
+
+Results and method: [`results/security/README.md`](results/security/README.md). From `code/`, with trained models:
+
+```bash
+python security/live_tests.py            # traffic, log and memory search; load; HTTPS (Windows)
+python security/web_integrity_test.py    # real browser: page works; altered files are refused (needs Edge or Chrome)
+python security/fuzz_long.py 5000        # long fuzz run
+```
+
+## 5. Containers (limited rights)
+
+```bash
+cd code && API_TOKENS=<client token> FHE_SERVICE_TOKEN=<internal token> docker compose -f docker/docker-compose.yml up --build
+```
+Built and checked only by the CI job so far.
+
+## 6. Timings on another computer
+
+On the other computer: set up as above, then `python benchmarks/browser/repeat.py --runs 5 --label <computer-name>` from
+`code/` (needs Chrome or Edge, plugged in and awake) and commit the two files in `results/benchmarks/timings/`.
+A GitHub-hosted Linux run is in the Actions tab ("Timings on another computer"). A test over a **real network** needs two
+computers with the gateway on one (HTTPS: set `TLS_CERT`, `TLS_KEY`, `HOST=0.0.0.0`); it has not been done.
 
 ## Ciphertext layout
 

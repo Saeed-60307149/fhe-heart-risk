@@ -1,0 +1,11 @@
+# Calculation service. Build from code/:  docker compose -f docker/docker-compose.yml build
+FROM python:3.12-slim
+WORKDIR /srv
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY fhe-ml-service/app.py ./
+COPY fhe-ml-service/fhe_heart ./fhe_heart
+# run as an unprivileged user; the model files are mounted read-only at /srv/model
+USER 10001:10001
+EXPOSE 8001
+CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8001"]

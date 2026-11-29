@@ -1,0 +1,63 @@
+{
+ "test2": {
+  "requests": 5,
+  "patterns_searched": 84,
+  "places": {
+   "hospital to gateway": {
+    "bytes": 4773813,
+    "secrets_found": [],
+    "positive_control_found": true
+   },
+   "gateway to service": {
+    "bytes": 4770163,
+    "secrets_found": [],
+    "positive_control_found": true
+   },
+   "gateway log": {
+    "bytes": 1084,
+    "secrets_found": [],
+    "positive_control_found": true
+   },
+   "service log": {
+    "bytes": 1153,
+    "secrets_found": [],
+    "positive_control_found": true
+   },
+   "gateway memory": {
+    "bytes": 202244096,
+    "secrets_found": [],
+    "positive_control_found": true
+   },
+   "service memory": {
+    "bytes": 1339695104,
+    "secrets_found": [],
+    "positive_control_found": true
+   }
+  },
+  "tokens_in_logs": [],
+  "ciphertext_in_logs": false,
+  "leftover_temp_folders": []
+ },
+ "test4_live": {
+  "guessing_flood_200": {
+   "401": 20,
+   "429": 180
+  },
+  "concurrent_96_requests_24_at_once": {
+   "statuses": {
+    "200": 5,
+    "429": 91
+   },
+   "seconds": 0.3
+  },
+  "oversized_49MB_status": 413,
+  "healthy_afterwards": true,
+  "normal_request_afterwards": 200
+ },
+ "https": {
+  "https_status": 200,
+  "tls_version": "TLSv1.3",
+  "hsts": "max-age=31536000; includeSubDomains",
+  "plain_http_on_same_port_answers": false
+ }
+}

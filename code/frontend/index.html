@@ -5,8 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Private heart-risk check</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="css/styles.css">
-  <script type="module" src="js/app.js"></script>
+  <link rel="stylesheet" href="css/styles.css" integrity="sha384-DPd2nRAw7y/hTuw6Spa8IWBxSle/wbfrCyH9zp1N78L6zleDVA3S1+UkpaL9HWOK">
+  <!-- Subresource Integrity: the browser refuses a script whose content differs. Run "npm run integrity" after edits. -->
+  <link rel="modulepreload" href="js/fhe.js" integrity="sha384-oWvpOdSEpxdwwyU6nmksZv4CIncj/FZJ/FlFWJSRYNFNBdZGmw72y/lGqFWntp9V">
+  <link rel="modulepreload" href="js/fields.js" integrity="sha384-lqdNmxzXT6nfvA79ZRfE8vxSI8RuDHDzE31pYTeYFaUJre950yXBLFPTnvOy35UN">
+  <link rel="modulepreload" href="/vendor/node-seal/index_throws.js" integrity="sha384-2U4SFIlrh63RJyWL+GPwx1dbXstlbNRxUHt5egBKpZALD6OGVJuNYqqJRegsOtl4">
+  <link rel="modulepreload" href="/vendor/node-seal/seal_throws.js" integrity="sha384-rkWqJ0GWkCBKB3NEAnwQYV7+X3+QGX5yQjk6xgwFxI6c8fDDhJDj/2B6iLfh9Cw8">
+  <script type="module" src="js/app.js" integrity="sha384-FyZcAYZv5v8ne5gS4q+7CGRoW2ezgq3kBlaX/CFPFI1DUyyz1Q6do/BI5k6yb0vi"></script>
 </head>
 <body>
   <header class="top">

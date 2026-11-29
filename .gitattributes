@@ -3,3 +3,5 @@
 *.docx merge=binary
 # PDFs are binary: never convert line endings
 *.pdf binary
+# Front-end files are hashed (integrity.json), so keep the same bytes on every computer
+code/frontend/** text eol=lf

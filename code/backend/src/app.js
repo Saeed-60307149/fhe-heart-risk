@@ -5,7 +5,8 @@ import express from 'express';
 
 import { ApiError, sendError } from './errors.js';
 import { fheClient } from './fheClient.js';
-import { rateLimit } from './rateLimit.js';
+import { originGuard } from './origin.js';
+import { inFlightLimit, rateLimit } from './rateLimit.js';
 import { validateDataset, validatePredict } from './validate.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -26,6 +27,10 @@ export function createApp({
   apiTokens = [],
   authDisabled = false,
   perMinute = 20,
+  modelPerMinute = 120,
+  quotaPerDay = 500,
+  maxInFlight = 4,
+  allowedOrigins = [],
   tls = false,
   logger = console,
   fetchImpl = fetch,
@@ -71,11 +76,23 @@ export function createApp({
     const token = h.startsWith('Bearer ') ? h.slice(7) : '';
     const ok = token && [...tokens].some((t) => t.length === token.length
       && crypto.timingSafeEqual(Buffer.from(t), Buffer.from(token)));
-    return ok ? next() : sendError(res, new ApiError('UNAUTHORIZED', 'missing or invalid bearer token'));
+    if (!ok) return sendError(res, new ApiError('UNAUTHORIZED', 'missing or invalid bearer token'));
+    res.locals.token = token;
+    return next();
   }
+
+  // Order matters: the first limit counts by network address, before the token is looked at,
+  // so changing the token cannot reset it. The daily quota counts by verified token.
+  const perAddress = rateLimit({ perMinute });
+  const perToken = rateLimit({ limit: quotaPerDay, windowMs: 86_400_000, header: 'Quota',
+    key: (req, res) => res.locals.token ?? 'anonymous', message: 'daily quota used up' });
+  const modelLimit = rateLimit({ perMinute: modelPerMinute });
+  const busy = inFlightLimit({ max: maxInFlight });
 
   const json = express.json({ limit: '48mb', strict: true });
   const api = express.Router();
+
+  api.use(originGuard({ allowed: allowedOrigins }));
 
   api.get('/health', async (req, res) => {
     let service = 'ok';
@@ -83,14 +100,14 @@ export function createApp({
     res.json({ status: 'ok', fhe_service: service, version: '2.0.0' });
   });
 
-  api.get('/model/:dataset', async (req, res) => {
+  api.get('/model/:dataset', modelLimit, async (req, res) => {
     try {
       validateDataset(req.params.dataset);
       res.json(await fhe.model(req.params.dataset));
     } catch (err) { sendError(res, err); }
   });
 
-  api.post('/predict', rateLimit({ perMinute }), requireAuth, json, async (req, res) => {
+  api.post('/predict', perAddress, requireAuth, perToken, busy, json, async (req, res) => {
     try {
       const payload = validatePredict(req.body);
       const out = await fhe.infer(payload);

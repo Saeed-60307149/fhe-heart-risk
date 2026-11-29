@@ -9,7 +9,8 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "AUTH_DISABLED=1 node src/server.js",
-    "test": "node --test test/*.test.js"
+    "test": "node --test test/*.test.js",
+    "integrity": "node scripts/update-integrity.mjs"
   },
   "dependencies": {
     "express": "^4.21.2",

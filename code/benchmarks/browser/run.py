@@ -29,7 +29,16 @@ P.MAX_GALOIS_KEY_BYTES = 600_000_000
 P.MAX_RELIN_KEY_BYTES = 100_000_000
 DIST = os.path.join(C.CODE_DIR, "backend", "node_modules", "node-seal", "dist")
 BROWSERS = [r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
-            r"C:\Program Files\Google\Chrome\Application\chrome.exe"]
+            r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+            "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"]
+
+
+def find_browser():
+    names = ("google-chrome", "chromium", "chromium-browser", "microsoft-edge")
+    found = [b for b in BROWSERS if os.path.exists(b)] + [shutil.which(n) for n in names if shutil.which(n)]
+    if not found:
+        sys.exit("no Chrome or Edge browser found")
+    return found[0]
 
 
 def main():
@@ -108,11 +117,12 @@ def main():
 
     server = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
     threading.Thread(target=server.serve_forever, daemon=True).start()
-    exe = next(b for b in BROWSERS if os.path.exists(b))
+    exe = find_browser()
+    extra = ["--no-sandbox"] if os.environ.get("BENCH_NO_SANDBOX") == "1" else []
     profile = tempfile.mkdtemp(prefix="bench-browser-")
     proc = subprocess.Popen([exe, "--headless=new", "--disable-gpu", "--no-first-run",
                              "--disable-background-timer-throttling", f"--user-data-dir={profile}",
-                             "--remote-debugging-port=0", f"http://127.0.0.1:{args.port}/"],
+                             "--remote-debugging-port=0", *extra, f"http://127.0.0.1:{args.port}/"],
                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
         done.wait(timeout=7200)

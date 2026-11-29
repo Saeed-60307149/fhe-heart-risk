@@ -11,14 +11,27 @@ A hospital encrypts patient data in its browser, the server runs the model on th
 [Hospital browser: node-seal] --ciphertext--> [Node API] --> [FHE-ML service: TenSEAL] --encrypted score--> [browser] --decrypt--> risk
 ```
 
-## Where we are (27 Nov 2026)
+## Where we are (28 Nov 2026)
+- **Security self-assessment run** (all 7 tests, one laptop, not independent): a rate-limit bypass was found and fixed;
+  protections added → [`code/results/security/`](code/results/security/README.md).
+- **Repeated timings** (29 Nov, 5 runs each, this laptop) → [`code/results/benchmarks/timings/`](code/results/benchmarks/timings/windows-laptop.md).
+  Not done: timings on other computers or a real network.
+- **Encryption setting changed** to N = 4096, 41/41, 2^22 (about 326 KB per Cleveland patient): within all four
+  128-bit tables of the HE security standard (decision #29).
+- **Literature review:** 35 records screened, 16 included, 6 reports not retrieved; 7 studies read in full and scored
+  (AI-assisted, [synthesis](research/slr/synthesis.md)).
+- **Still needs people:** checking the AI-assisted work ([sign-off sheet](research/slr/ai-draft-2026-11-28/team-sign-off.csv)),
+  full texts through the library, the reading task,
+  timings between two real computers, testing a real deployment.
+
+## Status on 27 Nov 2026
 - **Experiments run:** settings sweep, real browser benchmark (21 settings, 100% decision match in all), model
   comparison (logistic regression stays) and neural-network cost → [`code/results/benchmarks/`](code/results/benchmarks/README.md),
   summary in [`planning/FINAL-PLAN.md`](planning/FINAL-PLAN.md) section 11.
 - **Web system updated:** browser sigmoid, one ciphertext per feature, N = 4096, seeded + compressed (about 354 KB
   per Cleveland patient, from 16.3 MB), exact approved settings only. 29 Python and 17 backend tests, live end-to-end
   and web-page checks pass.
-- **Not done:** security assessment, timings over a real network or on other computers, rest of the literature review.
+- Not done on that date: security assessment, timings on other computers, rest of the literature review.
 
 ## Earlier status (15 Nov 2026)
 - **Design documents final (15 Nov):** System Architecture v1.0 and Threat Model v1.0 (STRIDE, T1–T15,
