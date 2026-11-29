@@ -78,7 +78,6 @@ model at a lower measured cost* (RQ-A, RQ-B). Levers, what we may and may not cl
 | [`planning/`](planning/) | Project direction, work plan, Gantt, decision log, task board link | Naif, Abdullah |
 | [`reports/`](reports/) | Progress reports, final report, slides | Everyone, Naif compiles |
 | [`presentation_v2/`](presentation_v2/) | **Current** proposal defense slides, rehearsal sheet, Q&A practice (AI-assisted) | Everyone |
-| [`presentation/`](presentation/) | Earlier slide version, kept for reference. Do not present it | – |
 | [`project-guide/`](project-guide/) | Study guide to the whole project, with steps to run it (AI-assisted) | Everyone |
 | [`code/`](code/) | Pilots, results, prototype skeleton, tests ([how to run](code/README.md)) | Saif, Sarim, Khalid, Hassan, Abdullah |
 
