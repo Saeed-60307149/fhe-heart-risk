@@ -217,8 +217,8 @@ pages.append('<section class="sec np teal"><div class="bar"><span class="num">4<
  + stage('s-encrypt','4','&#128274;','Lock each value',
    'Each scaled value is encrypted into its <b>own</b> ciphertext: 13 locked boxes for Mr. Yusuf.',
    'The server must never receive readable values.',
-   'CKKS <a href="#r2">[2]</a>. Settings chosen by testing: ' + T('n','N') + ' = 4096, ' + T('chain','chain') + ' 41/41, ' + T('scale','scale') + ' 2<sup>22</sup>, ' + T('security','128-bit security') + '. The browser uses ' + T('seeded','seeded encryption') + ' and ' + T('compression','compression') + ', so about 326 KB is sent for a Cleveland patient. We also measured putting all values in one box (<a href="#cheaper">section 9</a>). <span class="tag built">BUILT</span>',
-   'Scaled values + public key', 'One ciphertext per feature')
+   'CKKS <a href="#r2">[2]</a>. Settings chosen by testing: ' + T('n','N') + ' = 4096, ' + T('chain','chain') + ' 41/41, ' + T('scale','scale') + ' 2<sup>22</sup>, ' + T('security','128-bit security') + '. The browser uses ' + T('seeded','seeded encryption') + ' and ' + T('compression','compression') + ', so about 326 KB is sent for a Cleveland patient. Seeded encryption locks with the secret key, which never leaves the browser. We also measured putting all values in one box (<a href="#cheaper">section 9</a>). <span class="tag built">BUILT</span>',
+   'Scaled values + secret key', 'One ciphertext per feature')
  + W('n','chain','scale','security','seeded','compression')
  + '</section>')
 
@@ -444,7 +444,7 @@ settle = (cont_('9','Choosing the final setting','amber')
  + '<p>Our first choice (46 + 46 = 92 bits) was inside the first and third limits only. So we tested smaller chains on <b>every</b> test patient, five times each with new keys:</p>'
  + table(['Chain', 'Total bits', 'Scale', 'Same decision', 'Largest score error'], margin_rows(), 'tight')
  + '<div class="ask"><b>Chosen: 41 + 41 = 82 bits.</b> It is inside all four limits and sends the least. Every decision matched. The largest score error with this choice was within about a quarter of our 0.01 limit.</div>'
- + '<div class="warn"><b>What we give up:</b> a little accuracy room compared with 46 + 46. In these runs the error stayed under 0.003, so only a patient whose score is that close to the boundary, where the model itself is undecided, could be expected to flip.</div>'
+ + '<div class="warn"><b>What we give up:</b> a little accuracy room compared with 46 + 46. With the chosen setting the error stayed under 0.003, so only a patient whose score is that close to the boundary, where the model itself is undecided, could be expected to flip.</div>'
  + cont_('9','How much do the times vary?','amber')
  + '<p>Five main settings, five runs each, on the same laptop. Shown: the middle value, with the lowest and highest in brackets (milliseconds). <b>Cleveland:</b></p>'
  + table(['Setting', 'Runs', 'Lock', 'Server total', 'Unlock', 'Same decision'], timing_rows('cleveland'), 'tight')

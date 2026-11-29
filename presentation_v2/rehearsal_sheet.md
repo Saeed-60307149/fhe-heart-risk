@@ -50,7 +50,7 @@ Why does holding readable data matter? Because it leaks. In 2018 MedEvolve, a bi
 
 ### Slide 18 (0:50): Where we started, what we did, what we found, what comes next
 
-Let us bring it together. We started with sensitive data and services that must open it. We built an encrypted prediction pipeline from the browser to the server, and tested it one change at a time. We found it can be much lighter with the same decisions, and no stronger model was needed. Next come a full independent security assessment, tests on real networks, and the final report and demonstration. Remember this: data a service never holds readable cannot be read from it.
+Let us bring it together. We started with sensitive data and services that must open it. We built an encrypted prediction pipeline from the browser to the server, and tested it one change at a time. We found it can be much lighter with the same decisions, and no other model was clearly better. Next come a full independent security assessment, tests on real networks, and the final report and demonstration. Remember this: data a service never holds readable cannot be read from it.
 
 <div style="page-break-after: always"></div>
 
@@ -130,13 +130,13 @@ What have we found? For one Cleveland patient, we started by sending about sixte
 
 ## Owais: slides 14, 15, 16, 17 (2:52)
 
-### Slide 14 (0:50): No stronger model beat logistic regression, and the packed layout is lighter than we first reported
+### Slide 14 (0:50): No other model clearly beat logistic regression, and the packed layout is lighter than we first reported
 
 Could a stronger model be worth it? We tested a tuned logistic regression, a linear support vector machine and a small neural network over repeated tests. None passed our rule. The neural network needed about five times more upload. We also learned that packing all values into one box is lighter than we first reported, because it needs only a few extra keys. For now we keep one box per value, since its reply reveals only the score. Packed stays a measured option. The final choice is still open.
 
 ### Slide 15 (0:30): Version clashes, a key-size surprise and small data taught us to check twice
 
-What was hard? A newer library version rejected our browser's data, so we fixed the versions. The packed keys looked huge until we made only the ones needed, so we measure instead of assuming. And a small neural network memorised the small heart dataset, so we tested models repeatedly and fairly. Our literature search also missed our closest paper, which taught us to test search words against papers we already know.
+What was hard? A newer library version rejected our browser's data, so we fixed the versions. The packed keys looked huge until we made only the ones needed, so we measure instead of assuming. And a small neural network memorised the small heart dataset, so we added stronger limits and shorter training, tuned only on training data. Our literature search also missed our closest paper, which taught us to test search words against papers we already know.
 
 ### Slide 16 (0:30): Both terms are planned, and the literature review runs throughout
 
